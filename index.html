@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#120a16">
+<title>SUPER TRENIROVKA FOR DRIXXXY DRIGS</title>
+<style>
+:root{
+    --bg:#120a16;
+    --surface:#1c1220;
+    --surface-2:#241628;
+    --surface-3:#2e1b34;
+    --line:#33203a;
+    --line-2:#402a48;
+    --text:#fce7f3;
+    --text-dim:#b58dc4;
+    --text-faint:#7a5788;
+    --pink:#ff4a9b;
+    --pink-hot:#ff7ab8;
+    --pink-bg:#2e0d1e;
+    --rose:#ff9fc7;
+    --purple:#c674ff;
+    --purple-bg:#1e0d2e;
+    --lavender:#e4baff;
+    --peach:#ffb4a0;
+    --peach-bg:#2e1510;
+    --green:#6adfa0;
+    --green-bg:#0e2218;
+    --gold:#ffd366;
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bot: env(safe-area-inset-bottom, 0px);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+html,body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,'Inter',sans-serif;font-size:15px;line-height:1.42;-webkit-font-smoothing:antialiased}
+body{padding:calc(var(--safe-top) + 10px) 12px calc(var(--safe-bot) + 90px);overscroll-behavior-y:none;background:radial-gradient(1200px 600px at 50% -120px, rgba(255,74,155,0.15) 0%, transparent 70%), var(--bg)}
+
+.header{text-align:center;margin-bottom:12px;padding-top:4px}
+.header .brand{font-size:20px;font-weight:900;letter-spacing:1.2px;background:linear-gradient(90deg,#ff4a9b 0%,#ff7ab8 40%,#c674ff 80%,#e4baff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.15;padding:0 6px;filter:drop-shadow(0 0 20px rgba(255,122,184,0.25))}
+.header .sub{font-size:10.5px;color:var(--text-faint);margin-top:5px;letter-spacing:1px;text-transform:uppercase}
+.header .hearts{font-size:14px;margin-top:2px;letter-spacing:3px;opacity:0.7}
+
+/* Focus strip */
+.focus-strip{display:flex;gap:6px;margin-bottom:10px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+.focus-strip::-webkit-scrollbar{display:none}
+.focus-chip{flex-shrink:0;padding:8px 12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;font-size:11px;color:var(--text-dim);font-weight:600}
+.focus-chip b{color:var(--text);display:block;font-size:10px;letter-spacing:0.4px;text-transform:uppercase;margin-bottom:2px}
+.focus-chip.pink{border-left:3px solid var(--pink)}
+.focus-chip.purple{border-left:3px solid var(--purple)}
+.focus-chip.peach{border-left:3px solid var(--peach)}
+.focus-chip.gold{border-left:3px solid var(--gold)}
+
+/* Week selector */
+.week-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px}
+.week-card .label{display:flex;justify-content:space-between;align-items:center;color:var(--text-dim);font-size:11px;text-transform:uppercase;letter-spacing:0.6px;margin-bottom:8px}
+.week-card .label strong{color:var(--pink-hot);font-weight:700}
+.week-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.week-btn{position:relative;height:38px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text-dim);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .08s}
+.week-btn:active{transform:scale(0.94)}
+.week-btn .micro{position:absolute;bottom:2px;font-size:8px;font-weight:600;letter-spacing:0.4px;opacity:0.7}
+.week-btn.meso-1{border-color:rgba(255,74,155,0.35)}
+.week-btn.meso-2{border-color:rgba(198,116,255,0.35)}
+.week-btn.meso-3{border-color:rgba(255,211,102,0.35)}
+.week-btn.deload{border-color:rgba(106,223,160,0.4)}
+.week-btn.active{color:#fff}
+.week-btn.meso-1.active{background:var(--pink);border-color:var(--pink);box-shadow:0 0 0 3px rgba(255,74,155,0.22)}
+.week-btn.meso-2.active{background:var(--purple);border-color:var(--purple);box-shadow:0 0 0 3px rgba(198,116,255,0.22)}
+.week-btn.meso-3.active{background:var(--gold);border-color:var(--gold);color:#2d1e00;box-shadow:0 0 0 3px rgba(255,211,102,0.22)}
+.week-btn.deload.active{background:var(--green);border-color:var(--green);color:#092014;box-shadow:0 0 0 3px rgba(106,223,160,0.22)}
+
+.meso-banner{margin-top:10px;padding:12px;border-radius:12px;font-size:12px;display:flex;flex-direction:column;gap:4px}
+.meso-banner.meso-1{background:var(--pink-bg);border-left:3px solid var(--pink)}
+.meso-banner.meso-2{background:var(--purple-bg);border-left:3px solid var(--purple)}
+.meso-banner.meso-3{background:#2e2310;border-left:3px solid var(--gold)}
+.meso-banner.deload{background:var(--green-bg);border-left:3px solid var(--green)}
+.meso-banner .title{font-weight:700;color:var(--text);letter-spacing:0.3px}
+.meso-banner .desc{color:var(--text-dim);line-height:1.45}
+
+.rpe-pills{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.rpe-pills .pill{font-size:10px;padding:4px 8px;border-radius:6px;background:var(--surface-3);color:var(--text-dim);font-weight:600;letter-spacing:0.3px}
+.rpe-pills .pill b{color:var(--text);margin-left:4px}
+
+/* Day nav */
+.day-nav{display:flex;gap:6px;margin-bottom:10px;position:sticky;top:calc(var(--safe-top) - 2px);background:rgba(18,10,22,0.82);padding:8px 0;z-index:50;border-bottom:1px solid var(--line);backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px)}
+.day-nav button{flex:1;padding:12px 4px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text-dim);border-radius:12px;font-size:12px;font-weight:700;letter-spacing:0.4px;transition:transform .08s;cursor:pointer}
+.day-nav button:active{transform:scale(0.95)}
+.day-nav button.active{background:linear-gradient(180deg,var(--surface-3),var(--surface-2));color:var(--text);border-color:var(--pink)}
+.day-nav button .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--text-faint);margin-left:4px;vertical-align:middle}
+.day-nav button .dot.done{background:var(--green);box-shadow:0 0 6px var(--green)}
+.day-nav button.info{flex:0.5}
+
+.section{display:none;animation:fadein .25s ease}
+.section.active{display:block}
+@keyframes fadein{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+.day-title{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;padding:0 2px}
+.day-title h2{font-size:17px;font-weight:700;letter-spacing:0.3px}
+.day-title h2 .em{color:var(--pink-hot)}
+.day-title .meta{font-size:11px;color:var(--text-faint);text-transform:uppercase;letter-spacing:0.5px}
+
+.progress-row{display:flex;align-items:center;gap:8px;margin-bottom:12px;padding:0 2px}
+.progress-bar{flex:1;height:6px;background:var(--surface-2);border-radius:3px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--pink),var(--purple));transition:width .3s ease;border-radius:3px}
+.progress-txt{font-size:11px;color:var(--text-dim);font-variant-numeric:tabular-nums}
+
+.warmup{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.warmup h3{color:var(--gold);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.7px;margin-bottom:6px}
+.warmup ul{list-style:none;padding:0}
+.warmup li{font-size:13px;color:var(--text-dim);padding:3px 0;padding-left:14px;position:relative}
+.warmup li::before{content:'';position:absolute;left:0;top:10px;width:4px;height:4px;border-radius:50%;background:var(--gold)}
+
+.day-intro{background:var(--pink-bg);border:1px solid rgba(255,74,155,0.3);border-radius:12px;padding:10px 12px;margin-bottom:10px;font-size:12.5px;color:#ffc0df;line-height:1.5}
+.day-intro b{color:#ffe0ef}
+
+/* Exercise card */
+.exercise{background:var(--surface);border:1px solid var(--line);border-radius:16px;margin-bottom:9px;overflow:hidden;transition:border-color .2s}
+.exercise.optional{opacity:0.78;border-style:dashed}
+.exercise.done{border-color:rgba(106,223,160,0.5)}
+.exercise-header{display:flex;align-items:center;gap:10px;padding:13px 12px;cursor:pointer;user-select:none}
+.ex-num{width:28px;height:28px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0}
+.zone-primary .ex-num{background:var(--pink);color:#fff;box-shadow:0 0 12px rgba(255,74,155,0.4)}
+.zone-secondary .ex-num{background:var(--purple);color:#fff}
+.zone-iso .ex-num{background:var(--peach);color:#2d1010}
+.zone-finisher .ex-num{background:linear-gradient(135deg,var(--pink),var(--purple));color:#fff}
+.zone-cardio .ex-num{background:var(--gold);color:#2d1e00}
+.zone-accessory .ex-num{background:var(--surface-3);color:var(--text-dim);border:1px solid var(--line-2)}
+.exercise.done .ex-num{background:var(--green)!important;color:#092014!important;box-shadow:none!important}
+
+.ex-name{flex:1;font-weight:600;font-size:15px;line-height:1.25}
+.ex-params{text-align:right;flex-shrink:0}
+.ex-params .sets{font-weight:800;font-size:15px;color:var(--text);font-variant-numeric:tabular-nums}
+.ex-params .rest{font-size:11px;color:var(--text-faint);margin-top:2px}
+.ex-chev{color:var(--text-faint);font-size:12px;transition:transform .25s;margin-left:2px}
+.exercise.open .ex-chev{transform:rotate(180deg)}
+
+.ex-body{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.exercise.open .ex-body{max-height:1400px}
+.ex-body-inner{padding:0 12px 14px 50px}
+
+.tag-row{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}
+.tag{display:inline-block;padding:3px 8px;border-radius:6px;font-size:10.5px;font-weight:700;letter-spacing:0.3px}
+.tag-rpe{background:var(--pink-bg);color:var(--pink-hot)}
+.tag-focus{background:var(--purple-bg);color:var(--lavender)}
+.tag-zone{background:var(--surface-3);color:var(--text-dim)}
+.tag-key{background:#2e2310;color:var(--gold)}
+.tag-opt{background:#1a1a1a;color:var(--text-faint);border:1px dashed var(--line-2)}
+
+.ex-note{font-size:12.5px;color:var(--text-dim);line-height:1.5;margin-bottom:10px}
+.ex-note strong{color:var(--text)}
+.ex-note em{color:var(--pink-hot);font-style:normal;font-weight:600}
+
+.ex-block2{background:var(--surface-2);border-radius:10px;padding:8px 10px;font-size:11.5px;color:var(--text-dim);margin-bottom:8px;border-left:2px solid var(--purple)}
+.ex-block2 b{color:var(--lavender)}
+.ex-block3{background:var(--surface-2);border-radius:10px;padding:8px 10px;font-size:11.5px;color:var(--text-dim);border-left:2px solid var(--gold)}
+.ex-block3 b{color:var(--gold)}
+
+/* Sets table */
+.sets-table{width:100%;margin-top:10px;font-size:13px}
+.sets-head{display:grid;grid-template-columns:28px 1fr 1fr 40px;gap:6px;color:var(--text-faint);font-size:10px;text-transform:uppercase;letter-spacing:0.5px;padding:4px 0;border-bottom:1px solid var(--line)}
+.sets-head div{text-align:center}
+.sets-head div:first-child{text-align:left}
+.set-row{display:grid;grid-template-columns:28px 1fr 1fr 40px;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.set-row:last-child{border-bottom:none}
+.set-row .n{color:var(--text-dim);font-size:12px;font-weight:700;text-align:left;padding-left:2px}
+.set-row input[type="text"]{width:100%;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;color:var(--text);padding:8px 4px;text-align:center;font-size:14px;font-variant-numeric:tabular-nums;font-family:inherit;outline:none;transition:border-color .15s}
+.set-row input[type="text"]:focus{border-color:var(--pink)}
+.set-row.done input[type="text"]{border-color:rgba(106,223,160,0.35);background:rgba(106,223,160,0.06)}
+.set-check{width:34px;height:34px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line-2);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text-faint);font-size:16px;transition:all .15s;justify-self:end}
+.set-check:active{transform:scale(0.9)}
+.set-check.done{background:var(--green);border-color:var(--green);color:#092014}
+
+/* Rest timer modal */
+.timer-overlay{position:fixed;inset:0;background:rgba(18,10,22,0.78);display:none;align-items:center;justify-content:center;z-index:200;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:20px}
+.timer-overlay.show{display:flex}
+.timer-card{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:26px 22px;width:100%;max-width:320px;text-align:center;box-shadow:0 20px 60px rgba(255,74,155,0.2)}
+.timer-label{font-size:11px;color:var(--pink-hot);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:10px;font-weight:700}
+.timer-num{font-size:72px;font-weight:200;font-variant-numeric:tabular-nums;letter-spacing:-2px;line-height:1;margin-bottom:8px;background:linear-gradient(180deg,#fff,var(--rose));-webkit-background-clip:text;background-clip:text;color:transparent}
+.timer-total{font-size:12px;color:var(--text-faint);margin-bottom:18px}
+.timer-progress{height:4px;background:var(--surface-2);border-radius:2px;overflow:hidden;margin-bottom:18px}
+.timer-progress-fill{height:100%;background:linear-gradient(90deg,var(--pink),var(--purple));transition:width 0.9s linear}
+.timer-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+.timer-pill{padding:9px 4px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line-2);color:var(--text-dim);font-size:12px;font-weight:700;cursor:pointer}
+.timer-pill:active{transform:scale(0.95)}
+.timer-pill.active{background:var(--pink);color:#fff;border-color:var(--pink)}
+.timer-close{width:100%;padding:12px;border:1px solid var(--line-2);background:transparent;color:var(--text);border-radius:12px;font-size:14px;font-weight:600;cursor:pointer}
+
+/* Info section */
+.info-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+.info-card h3{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;margin-bottom:10px}
+.info-card.pink h3{color:var(--pink-hot)}
+.info-card.purple h3{color:var(--lavender)}
+.info-card.gold h3{color:var(--gold)}
+.info-card.green h3{color:var(--green)}
+
+.check-list{font-size:12.5px;color:var(--text-dim)}
+.check-list p{padding:5px 0;padding-left:16px;position:relative;line-height:1.45}
+.check-list p::before{content:'♡';position:absolute;left:0;color:var(--pink);font-size:10px;top:6px}
+.check-list p b{color:var(--text)}
+
+table.pretty{width:100%;border-collapse:collapse;font-size:12px;margin-top:4px}
+table.pretty th{background:var(--surface-2);color:var(--text-dim);font-weight:600;font-size:10.5px;text-transform:uppercase;letter-spacing:0.5px;padding:8px 6px;text-align:center;border-bottom:1px solid var(--line)}
+table.pretty td{padding:9px 6px;text-align:center;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+table.pretty tr:last-child td{border-bottom:none}
+table.pretty .hl-1{background:rgba(255,74,155,0.07)}
+table.pretty .hl-2{background:rgba(198,116,255,0.07)}
+table.pretty .hl-3{background:rgba(255,211,102,0.07)}
+table.pretty .hl-d{background:rgba(106,223,160,0.07);color:var(--green);font-weight:700}
+
+.status-box{display:flex;align-items:flex-start;gap:10px;padding:10px;border-radius:12px;margin-bottom:6px;font-size:12.5px;line-height:1.45}
+.status-box b{color:var(--text)}
+.status-box.g{background:var(--green-bg);color:#98e0bb}
+.status-box.y{background:#2a1e0a;color:#e5d58a}
+.status-box.r{background:var(--pink-bg);color:#ff9ac1}
+.status-ico{font-size:18px;flex-shrink:0}
+
+.reset-btn{margin-top:14px;width:100%;padding:12px;background:var(--pink-bg);border:1px solid var(--pink);color:var(--pink-hot);border-radius:12px;font-size:13px;font-weight:600;cursor:pointer}
+.reset-btn:active{transform:scale(0.98)}
+
+.day-done-strip{margin:8px 0 4px;padding:10px 10px;border-radius:12px;background:var(--green-bg);color:var(--green);font-size:13px;text-align:center;font-weight:700;display:none}
+.day-done-strip.show{display:block}
+
+footer{margin-top:30px;padding:16px 8px;text-align:center;color:var(--text-faint);font-size:10.5px;line-height:1.55}
+footer .sign{color:var(--pink-hot);font-weight:700;letter-spacing:1px}
+footer b{color:var(--text-dim)}
+</style>
+</head>
+<body>
+
+<div class="header">
+    <div class="brand">SUPER TRENIROVKA<br>FOR DRIXXXY DRIGS</div>
+    <div class="hearts">♡ ♡ ♡</div>
+    <div class="sub">3 дня · 12 недель · glutes &amp; quads priority</div>
+</div>
+
+<!-- Focus strip -->
+<div class="focus-strip">
+    <div class="focus-chip pink"><b>PRIORITY</b>Ягодицы + квадрицепсы</div>
+    <div class="focus-chip purple"><b>AESTHETIC</b>Плечи, пресс, линия талии</div>
+    <div class="focus-chip peach"><b>MAINTAIN</b>Грудь, спина, руки</div>
+    <div class="focus-chip gold"><b>DEFICIT</b>RPE −0.5 · протеин 1.8 г/кг</div>
+</div>
+
+<!-- Week selector -->
+<div class="week-card">
+    <div class="label">
+        <span>ТЕКУЩАЯ НЕДЕЛЯ</span>
+        <strong id="weekTitle">Неделя 1 · Блок I</strong>
+    </div>
+    <div class="week-grid" id="weekGrid"></div>
+    <div id="mesoBanner" class="meso-banner meso-1">
+        <div class="title" id="mesoTitle"></div>
+        <div class="desc" id="mesoDesc"></div>
+        <div class="rpe-pills" id="rpePills"></div>
+    </div>
+</div>
+
+<!-- Day nav -->
+<div class="day-nav" id="dayNav">
+    <button class="active" data-day="d1">ПН · GLUTES<span class="dot" data-dot="d1"></span></button>
+    <button data-day="d2">СР · UPPER<span class="dot" data-dot="d2"></span></button>
+    <button data-day="d3">ПТ · QUADS<span class="dot" data-dot="d3"></span></button>
+    <button class="info" data-day="info">♡</button>
+</div>
+
+<!-- DAY CONTAINER -->
+<div id="dayContainer"></div>
+
+<!-- INFO SECTION -->
+<div class="section" id="info">
+
+    <div class="info-card pink">
+        <h3>♡ Философия программы</h3>
+        <div class="check-list">
+            <p><b>Ягодицы 2×/неделю</b> (День 1 как главная, День 3 как ассистент) + прямо на квадрицепсы 2×/неделю. Это даёт <em>~18–22 сета на ягодицы</em> и <em>~12 сетов на квадры</em> в неделю — научно оптимальный диапазон для приоритетных мышц (Schoenfeld 2017).</p>
+            <p><b>Верх тела</b> не забыт: День 2 — полный верх + плечи для красивой «V-формы» верхней части. 10 сетов, прорабатываются все мышцы.</p>
+            <p><b>Дефицит:</b> потолок RPE −0.5, объём снижен до минимально эффективного, акцент на технику и mind-muscle connection, не на тоннаж.</p>
+            <p><b>Гипертрофия</b> через средний и высокий диапазон повторов (8–15), для ягодиц добавлены «метаболические» финишеры (Block III) — дроп-сеты и мио-ребс. Ягодица лучше всего растёт от <em>разнообразной нагрузки</em>: тяжёлая механическая (hip thrust 6–8) + метаболический стресс (abduction 15–20 + burnout).</p>
+        </div>
+    </div>
+
+    <div class="info-card purple">
+        <h3>📊 Периодизация (12 недель)</h3>
+        <table class="pretty">
+            <tr><th>Нед.</th><th>Блок</th><th>Фокус</th><th>Reps</th><th>RPE</th></tr>
+            <tr class="hl-1"><td><b>1</b></td><td>I</td><td>Accumulation</td><td>10–12</td><td>6–7</td></tr>
+            <tr class="hl-1"><td><b>2</b></td><td>I</td><td>Accumulation</td><td>10–12</td><td>7</td></tr>
+            <tr class="hl-1"><td><b>3</b></td><td>I</td><td>Пик блока</td><td>8–10</td><td>7–8</td></tr>
+            <tr class="hl-d"><td><b>4</b></td><td>I · DELOAD</td><td>восст.</td><td>10</td><td>5–6</td></tr>
+            <tr class="hl-2"><td><b>5</b></td><td>II</td><td>Intensification</td><td>8–10</td><td>7</td></tr>
+            <tr class="hl-2"><td><b>6</b></td><td>II</td><td>Intensification</td><td>6–8 комп.</td><td>7–8</td></tr>
+            <tr class="hl-2"><td><b>7</b></td><td>II</td><td>Пик блока</td><td>6–8</td><td>8–9</td></tr>
+            <tr class="hl-d"><td><b>8</b></td><td>II · DELOAD</td><td>восст.</td><td>10</td><td>5–6</td></tr>
+            <tr class="hl-3"><td><b>9</b></td><td>III</td><td>Metabolic / density</td><td>12–15 + дроп</td><td>8</td></tr>
+            <tr class="hl-3"><td><b>10</b></td><td>III</td><td>Myo-reps + density</td><td>10 + myo</td><td>8–9</td></tr>
+            <tr class="hl-3"><td><b>11</b></td><td>III</td><td>Перетест</td><td>микс</td><td>8–9</td></tr>
+            <tr class="hl-d"><td><b>12</b></td><td>III · DELOAD</td><td>сброс</td><td>10</td><td>5</td></tr>
+        </table>
+    </div>
+
+    <div class="info-card gold">
+        <h3>📈 Как прогрессировать</h3>
+        <div class="check-list">
+            <p><b>Double progression:</b> нед 1 — нижняя граница reps · нед 2 — верхняя тем же весом · нед 3 — +2.5 кг (на компаунды) / +1 кг (на изоляции) · нед 4 — deload.</p>
+            <p><b>RIR (reps in reserve):</b> RPE 7 ≈ 3 повт. в запасе · RPE 8 ≈ 2 · RPE 9 ≈ 1.</p>
+            <p><b>В дефиците:</b> RPE потолок −0.5. <em>Не гонись за весом</em> — держи технику. Прогресс может идти через «ещё 1 повтор тем же весом», «больше связи с мышцей», лучшую амплитуду.</p>
+            <p><b>На ягодицы прогрессия особая:</b> 2 недели тот же вес + пик сокращения 2 сек → потом +2.5 кг. Ягодица любит объём и разнообразие, не рекорды.</p>
+        </div>
+    </div>
+
+    <div class="info-card pink">
+        <h3>🧠 Тест готовности (перед тренировкой)</h3>
+        <div class="status-box g"><div class="status-ico">✅</div><div><b>Сон 7+ ч, настроение бодрое:</b> по плану, верхняя граница RPE.</div></div>
+        <div class="status-box y"><div class="status-ico">⚠️</div><div><b>Плохой сон / PMS / болезненность:</b> RPE −1, вес −5%, убери последний сет изоляций.</div></div>
+        <div class="status-box r"><div class="status-ico">🛑</div><div><b>Сильно устала / боль:</b> только разминка + лёгкий кардио 20 мин + растяжка.</div></div>
+    </div>
+
+    <div class="info-card">
+        <h3>🥗 Питание в дефиците (must-have)</h3>
+        <div class="check-list">
+            <p><b>Белок</b> 1.8–2.2 г/кг веса тела (при 55 кг = ~100–120 г/сут). Без этого мышцы просто уйдут.</p>
+            <p><b>Углеводы пре-тре</b> 30–50 г за 60–90 мин (овсянка, рис, фрукт). Качество тренировки решает всё.</p>
+            <p><b>Креатин моногидрат</b> 3–5 г/сут каждый день. Задерживает воду в мышце (не в «щеках»), держит силу в дефиците, безопасен.</p>
+            <p><b>Темп потери веса</b> 0.3–0.5% в неделю (0.2–0.4 кг). Быстрее — ягодицы первыми уходят, это факт.</p>
+            <p><b>Сон</b> 8 ч. В дефиците меньше = катастрофа для восстановления и настроения.</p>
+            <p><b>Вода</b> 30 мл/кг. Без воды мышца плоская.</p>
+        </div>
+    </div>
+
+    <div class="info-card">
+        <h3>💤 Разгрузочная неделя (4 / 8 / 12)</h3>
+        <div class="check-list">
+            <p>−1 сет с каждого упражнения</p>
+            <p>Веса −30–40%, фокус на технику</p>
+            <p>Темп 2-0-1, никаких дроп-сетов и myo-reps</p>
+            <p>Тренировка ≤ 35 минут</p>
+            <p>Больше спать, больше ходить, восстанавливаться</p>
+        </div>
+    </div>
+
+    <div class="info-card green">
+        <h3>💕 Маленькие правила для результата</h3>
+        <div class="check-list">
+            <p><b>Mind-muscle connection:</b> перед каждым подходом на ягодицу — напряги её сознательно руками, проверь, что «чувствуешь». Если нет — снизь вес.</p>
+            <p><b>Полная амплитуда:</b> приседы до параллели минимум (если физика позволяет — ниже). «Полу-приседы» не растят ягодицы.</p>
+            <p><b>Пауза в сокращении:</b> на hip thrust, kickback, abduction — держи 1–2 сек в пике. Это удваивает стимул.</p>
+            <p><b>Разминка таза обязательна:</b> glute bridge 2×12, clamshell 2×12 перед каждой тренировкой ног. Без этого квадрицепс перехватывает нагрузку.</p>
+            <p><b>Не ешь глазами других:</b> программа рассчитана на тебя и твой дефицит. Прогресс тела будет медленнее, но он будет.</p>
+        </div>
+    </div>
+
+    <button class="reset-btn" id="resetBtn">🗑 Стереть все введённые данные</button>
+</div>
+
+<!-- Rest timer overlay -->
+<div class="timer-overlay" id="timerOverlay">
+    <div class="timer-card">
+        <div class="timer-label">♡ ОТДЫХ ♡</div>
+        <div class="timer-num" id="timerNum">1:30</div>
+        <div class="timer-total" id="timerTotal">из 1:30</div>
+        <div class="timer-progress"><div class="timer-progress-fill" id="timerFill" style="width:100%"></div></div>
+        <div class="timer-actions">
+            <button class="timer-pill" data-sec="45">45</button>
+            <button class="timer-pill" data-sec="60">60</button>
+            <button class="timer-pill active" data-sec="90">90</button>
+            <button class="timer-pill" data-sec="120">2′</button>
+        </div>
+        <button class="timer-close" id="timerClose">Закрыть</button>
+    </div>
+</div>
+
+<footer>
+    <span class="sign">♡ SUPER TRENIROVKA FOR DRIXXXY DRIGS ♡</span><br>
+    <b>Данные сохраняются в браузере</b> · Chrome → меню → «Добавить на главный экран»<br>
+    Ты справишься ♡
+</footer>
+
+<script>
+/* ===== PROGRAM ===== */
+
+const MESOS = [
+    { id:'meso-1', name:'БЛОК I · ACCUMULATION', desc:'Строим базу. Средние веса, повторы 10–12, учим технику и связь с мышцами. Здесь закладывается весь следующий прогресс.', pills:{comp:'8–12',iso:'12–15',rpe:'6–7'} },
+    { id:'meso-2', name:'БЛОК II · INTENSIFICATION', desc:'Тяжелее, повторы ниже (6–8 на компаундах, 8–12 на изоляциях). Растёт сила → потом больше объёма в Блоке III.', pills:{comp:'6–8',iso:'8–12',rpe:'7–8'} },
+    { id:'meso-3', name:'БЛОК III · METABOLIC & DENSITY', desc:'Метаболический стресс: дроп-сеты, myo-reps, короткий отдых на изоляциях. Ягодицы и квадры получают «пампинг-стимул» — максимум рельефа и формы.', pills:{comp:'8–10 + дроп',iso:'12–15 myo',rpe:'8'} }
+];
+
+const WEEKS = [
+    { n:1, meso:0, type:'build',  label:'Неделя 1 · Блок I' },
+    { n:2, meso:0, type:'build',  label:'Неделя 2 · Блок I · +reps' },
+    { n:3, meso:0, type:'peak',   label:'Неделя 3 · Блок I · пик' },
+    { n:4, meso:0, type:'deload', label:'Неделя 4 · DELOAD ♡' },
+    { n:5, meso:1, type:'build',  label:'Неделя 5 · Блок II' },
+    { n:6, meso:1, type:'build',  label:'Неделя 6 · Блок II · +вес' },
+    { n:7, meso:1, type:'peak',   label:'Неделя 7 · Блок II · пик' },
+    { n:8, meso:1, type:'deload', label:'Неделя 8 · DELOAD ♡' },
+    { n:9, meso:2, type:'build',  label:'Неделя 9 · Блок III · дроп' },
+    { n:10,meso:2, type:'build',  label:'Неделя 10 · Блок III · myo' },
+    { n:11,meso:2, type:'peak',   label:'Неделя 11 · перетест' },
+    { n:12,meso:2, type:'deload', label:'Неделя 12 · DELOAD ♡' }
+];
+
+const PROGRAM = {
+    d1: {
+        title:'День 1 · <span class="em">GLUTES</span> priority',
+        meta:'ПН · Ягодицы · ЗБ · Растяжение',
+        intro:'<b>Главный день недели для ягодиц.</b> Начинаем с тяжёлого hip thrust (это главное движение для ягодиц — доказано ЭМГ-исследованиями Contreras), потом RDL на растяжение задней цепи, затем средние и задние пучки ягодичной. Завершаем приведением для внутренней поверхности бедра.',
+        warmup:[
+            'Кардио 5 мин (велотренажёр / эллипс)',
+            'Glute bridge 2×15 — активация ягодиц',
+            'Clamshell 2×15 на сторону — средняя ягодичная',
+            '«Monster walk» с резинкой 2×10 шагов в каждую сторону',
+            '1 подводящий сет hip thrust с пустой штангой × 8'
+        ],
+        exercises:[
+            { zone:'zone-primary', name:'Hip Thrust со штангой', sets:4, reps:'8–10', rest:'2 мин',
+              tags:['RPE 7–8','KEY','Ягодицы'],
+              note:'<b>Главное упражнение дня.</b> Лопатки на скамье, штанга на бёдрах (защити подушкой/полотенцем). В верхней точке — <em>пауза 2 секунды с максимальным сжатием ягодиц</em>. Стопы под коленями, колени чуть разведены. <b>Не выгибай поясницу</b> — таз идёт вверх за счёт ягодиц, не спины.',
+              block2:'<b>Блок II:</b> 5×6–8 тяжелее, пауза 3 с в пике.',
+              block3:'<b>Блок III:</b> 4×8 + 1 «финальный» дроп −30% до отказа.' },
+
+            { zone:'zone-primary', name:'Румынская тяга со штангой', sets:4, reps:'8–10', rest:'2 мин',
+              tags:['RPE 7–8','ЗБ + Ягодицы','Растяжение'],
+              note:'Ноги чуть уже плеч, гриф скользит <em>по бёдрам вниз</em>, колени почти прямые (чуть согнуты). Опусти до точки, где чувствуешь натяжение в задней поверхности — <b>не ниже</b>. Спина прямая, плечи назад. Подъём — ягодицами, <em>не поясницей</em>.',
+              block2:'<b>Блок II:</b> 4×6–8 с 3 с эксцентрик (медленное опускание).',
+              block3:'<b>Блок III:</b> 4×10 + myo-rep: до отказа → 15 с → 4 повт → 15 с → 4 повт.' },
+
+            { zone:'zone-secondary', name:'Отведение ноги назад в кроссовере (kickback)', sets:3, reps:'12–15 / ногу', rest:'60с',
+              tags:['RPE 8','Изоляция','Большая ягодичная'],
+              note:'Манжета на щиколотку, руки держатся за раму. Стой боком/лицом к блоку, рабочая нога сзади. <b>Отводи ногу назад и чуть в сторону</b>, сжимая ягодицу. <em>Пауза 1 с в пике</em>. Возврат 2 с контролем. <b>Корпус не раскачивай</b> — только нога работает. На ногу.',
+              block2:'<b>Блок II:</b> 4×10–12 тяжелее.',
+              block3:'<b>Блок III:</b> 3×15 + drop-set −30% × максимум.' },
+
+            { zone:'zone-secondary', name:'Отведения ног в тренажёре (hip abduction)', sets:4, reps:'15–20', rest:'60с',
+              tags:['RPE 8','Средняя ягодичная'],
+              note:'Наклони корпус вперёд 30–45° — так <em>больше нагрузки на среднюю ягодичную</em> (те самые «верхние боковые», которые рисуют форму). <b>Пауза 1 с в пике разведения</b>. Лёгкий вес, высокое качество.',
+              block2:'<b>Блок II:</b> 4×12–15 с 2 с паузой.',
+              block3:'<b>Блок III:</b> 3×20 + 1 dropset: −30% × 15, −30% × 15.' },
+
+            { zone:'zone-accessory', name:'Гиперэкстензия с фокусом на ягодицы', sets:3, reps:'12–15', rest:'60с',
+              tags:['RPE 7','Ягодицы+ЗБ'],
+              note:'Римская скамья под 45° или горизонталь. <em>Скругли верх спины</em> (как у Bret Contreras), носки врозь — так грузим <b>ягодицы</b>, не поясницу. Пауза 1 с наверху. <b>Альтернатива:</b> ягодичный мост на одной ноге 3×10/ногу.',
+              block2:'<b>Блок II:</b> 4×10 с дополнительным весом на груди.',
+              block3:'<b>Блок III:</b> 3×12 + пульсы в верхней трети 3×15.' },
+
+            { zone:'zone-accessory', name:'Сведение ног в тренажёре (adduction)', sets:3, reps:'15–20', rest:'45с',
+              tags:['RPE 7','Внутр. бедро'],
+              note:'Приводящие — не мышца-«приоритет», но эстетика внутренней поверхности бедра. <em>Пауза 1 с в сокращении</em>, медленное разведение 2 с. Короткий отдых — это <b>финишер</b>.',
+              block2:'<b>Блок II:</b> 4×12–15 тяжелее.',
+              block3:'<b>Блок III:</b> 3×20 + drop-set в конце.' },
+
+            { zone:'zone-finisher', name:'Ягодичный мост с резинкой (finisher)', sets:2, reps:'20–25', rest:'60с', optional:true,
+              tags:['ОПЦИЯ','Ягодицы','BURN'],
+              note:'<b>Если остались силы.</b> Лёжа на полу, стопы на полу, резинка над коленями (средняя жёсткость). <em>20–25 повторов с паузой 1 с в пике</em>. Чувствуешь «жжение» — это именно то, что растит форму. Можно на одной ноге по 15.',
+              block2:'<b>Блок II:</b> 3×20.',
+              block3:'<b>Блок III:</b> 3×25 + 1×AMRAP (до отказа) в финале.' }
+        ]
+    },
+
+    d2: {
+        title:'День 2 · <span class="em">UPPER</span> body',
+        meta:'СР · Плечи · Спина · Грудь · Руки',
+        intro:'<b>Полный верх с акцентом на эстетику.</b> Плечи — для красивой формы и визуально узкой талии (важнее чем многие думают), спина — для осанки, грудь и руки — для поддержания. Всё в среднем диапазоне повторов. Дефицит → объём минимальный-эффективный.',
+        warmup:[
+            'Кардио 3–5 мин',
+            'Круги плечами, T-spine rotations сидя — 2 мин',
+            '2×10 face-pull с лёгкой резинкой',
+            '2×10 «скапуля-тяга» (только лопаточная часть) в блоке'
+        ],
+        exercises:[
+            { zone:'zone-primary', name:'Жим гантелей на наклонной скамье 30°', sets:4, reps:'8–10', rest:'90с',
+              tags:['RPE 7–8','Верх груди','Плечо'],
+              note:'Лавка под 30° — работает <em>верх груди и немного передняя дельта</em> (зона, которая визуально «приподнимает» грудь). Гантели до уровня груди, пауза 1 с, подъём. <b>Без прогиба поясницы.</b> <b>Альтернатива:</b> жим в Смите 4×8–10.',
+              block2:'<b>Блок II:</b> 4×6–8 тяжелее.',
+              block3:'<b>Блок III:</b> 3×10 + drop-set −30% × 10.' },
+
+            { zone:'zone-primary', name:'Тяга вертикального блока к груди', sets:4, reps:'10–12', rest:'90с',
+              tags:['RPE 8','Спина','Осанка'],
+              note:'Хват шире плеч, гриф к верху груди. <em>Лопатки сводим внизу</em>, плечи от ушей. Пауза 1 с в сокращении. Возврат 2 с контроль. Спина = основа хорошей осанки, а хорошая осанка делает талию на 2 см тоньше визуально.',
+              block2:'<b>Блок II:</b> 4×8–10 с 3 с эксцентрик.',
+              block3:'<b>Блок III:</b> 3×12 + myo-rep финишер.' },
+
+            { zone:'zone-secondary', name:'Жим гантелей сидя', sets:3, reps:'10–12', rest:'90с',
+              tags:['RPE 8','Плечи'],
+              note:'Сидя со спинкой, нейтральный хват (ладони внутрь) = щадяще для плеча. Опускание 2 с, до уровня подбородка. Плечи = визуальная ширина = иллюзия тонкой талии. <b>Альтернатива:</b> жим в Смите сидя 3×10.',
+              block2:'<b>Блок II:</b> 4×8 тяжелее.',
+              block3:'<b>Блок III:</b> 3×10 + drop −30% × 10.' },
+
+            { zone:'zone-secondary', name:'Махи гантелей в стороны', sets:4, reps:'12–15', rest:'60с',
+              tags:['RPE 8','Средняя дельта','AESTHETIC'],
+              note:'<b>Ключ к форме плеч.</b> Вес, с которым держишь технику — это 4–8 кг для большинства девушек, не больше. Мизинцы вверх, <em>пауза 1 с на пике</em>, опускание 3 с с контролем. Туловище не раскачивать. Лучше 4 кг идеально, чем 8 кг «киданием».',
+              block2:'<b>Блок II:</b> 4×10 + 1×15 partial-reps (верхняя половина).',
+              block3:'<b>Блок III:</b> 3×12 + drop-set −30% × 15 + −30% × 15.' },
+
+            { zone:'zone-accessory', name:'Сгибания на бицепс с супинацией', sets:3, reps:'10–12', rest:'60с',
+              tags:['RPE 8','Бицепс'],
+              note:'Гантели, с начала ладони к себе — <em>в процессе подъёма поворачивай ладонь вверх</em> (супинация). Это активирует бицепс максимально. Локти прижаты к корпусу, корпус не раскачиваем. Возврат 2 с.',
+              block2:'<b>Блок II:</b> 4×8 тяжелее.',
+              block3:'<b>Блок III:</b> 3×10 + myo-rep финишер.' },
+
+            { zone:'zone-accessory', name:'Разгибания на трицепс в блоке с канатом', sets:3, reps:'10–12', rest:'60с',
+              tags:['RPE 8','Трицепс'],
+              note:'Локти прижаты, в нижней точке <em>разводи канат в стороны</em> (пик сокращения трицепса). Пауза 1 с внизу. Возврат 2 с. Последний сет — drop-set −30% до отказа.',
+              block2:'<b>Блок II:</b> 4×8 тяжелее.',
+              block3:'<b>Блок III:</b> 3×12 + drop −30% × 15.' },
+
+            { zone:'zone-finisher', name:'Планка на локтях (core finisher)', sets:3, reps:'40–60 с', rest:'45с', optional:true,
+              tags:['ОПЦИЯ','Кор','Линия талии'],
+              note:'<b>Если остались силы.</b> Локти под плечами, таз нейтральный (не провисает, не задран), ягодицы напряжены. 40–60 сек. Кор отвечает не только за пресс, но и за <em>визуально узкую талию</em>.',
+              block2:'<b>Блок II:</b> 3×60 с.',
+              block3:'<b>Блок III:</b> 3×45 с + 2×30 с side plank на сторону.' }
+        ]
+    },
+
+    d3: {
+        title:'День 3 · <span class="em">QUADS</span> priority',
+        meta:'ПТ · Квадрицепсы · Ягодица assist',
+        intro:'<b>День квадрицепсов.</b> Приседы → сплит → жим ногами → разгибания для формы квадры. Ягодицы получают косвенную нагрузку, плюс финальное упражнение на ягодицы для второй порции за неделю. В сумме недели ягодицы 2×, квадры 2×.',
+        warmup:[
+            'Кардио 5 мин',
+            'Glute bridge 2×12 + clamshell 2×12',
+            'Воздушные приседания 2×10',
+            '1 подводящий сет приседа с пустой штангой × 8'
+        ],
+        exercises:[
+            { zone:'zone-primary', name:'Приседания со штангой (сумо / классика)', sets:4, reps:'8–10', rest:'2 мин',
+              tags:['RPE 7–8','KEY','Квадры + Ягодицы'],
+              note:'<em>Сумо-постановка (шире плеч, носки наружу)</em> — больше на внутреннюю часть бедра и ягодицы. <em>Классическая</em> — больше на квадры. Чередуй блоки (Блок I классика, II сумо, III классика). Приседай <b>ниже параллели</b> если физика позволяет — это ключ. Спина прямая, колени по линии носков.',
+              block2:'<b>Блок II:</b> 5×6–8 сумо тяжелее, пауза 1 с внизу.',
+              block3:'<b>Блок III:</b> 4×8 классика + cluster: 4×(3+3) 15 с отдыха @ 85%.' },
+
+            { zone:'zone-primary', name:'Болгарские сплит-приседания с гантелями', sets:3, reps:'10–12 / ногу', rest:'90с',
+              tags:['RPE 8','Квадры + Ягодицы','Unilateral'],
+              note:'Задняя нога на скамье, гантели по бокам. <em>Опускание 2 с, взрывной подъём</em>. Колено передней не уходит за носок сильно. <b>Наклон корпуса вперёд 15°</b> = больше ягодицы, <b>корпус вертикальный</b> = больше квадры. Для этого дня — вертикальный корпус.',
+              block2:'<b>Блок II:</b> 4×8 тяжелее, пауза 1 с внизу.',
+              block3:'<b>Блок III:</b> 3×10 + 1×max drop-set с гантелями вдвое легче.' },
+
+            { zone:'zone-secondary', name:'Жим ногами в тренажёре', sets:3, reps:'10–12', rest:'90с',
+              tags:['RPE 8','Квадры'],
+              note:'Постановка ног <b>узкая, в нижней части платформы</b> → акцент на <em>квадрицепс</em>. Опускание 2 с, до угла бедра ~90°. <b>Не опускай до касания коленями груди</b> — поясница скруглится.',
+              block2:'<b>Блок II:</b> 4×8 тяжелее, пауза 1 с внизу.',
+              block3:'<b>Блок III:</b> 3×12 + drop-set −30% до 15 повт.' },
+
+            { zone:'zone-secondary', name:'Разгибания ног в тренажёре', sets:3, reps:'12–15', rest:'60с',
+              tags:['RPE 8','Квадры','Форма'],
+              note:'<em>Пауза 2 секунды в пике сокращения (нога полностью выпрямлена)</em> — это то, что рисует форму «капли» над коленом. Опускание 3 с с контролем. Последний сет — drop-set: до отказа → −30% → до отказа.',
+              block2:'<b>Блок II:</b> 4×10–12 тяжелее + 1×myo-rep финишер.',
+              block3:'<b>Блок III:</b> 3×15 + double drop-set (−30%, −30%).' },
+
+            { zone:'zone-accessory', name:'Сгибания ног лёжа / сидя', sets:3, reps:'10–12', rest:'60с',
+              tags:['RPE 8','Задняя бедра'],
+              note:'Баланс к квадрицепсам (иначе колено получает перекос). <em>Пауза 1 с в сокращении</em>, разгибание 3 с контроль. Последний сет можно drop-set.',
+              block2:'<b>Блок II:</b> 4×8–10 тяжелее.',
+              block3:'<b>Блок III:</b> 3×12 + myo-rep финишер.' },
+
+            { zone:'zone-finisher', name:'Отведения ног в тренажёре (abduction) + мост', sets:3, reps:'15–20', rest:'45с',
+              tags:['RPE 8','FINISHER','Ягодицы 2× в нед.'],
+              note:'<em>Вторая доза ягодиц в неделю</em> — средняя ягодичная + суперсет с глют-бриджем на коврике. Схема: 15–20 abduction → сразу 15–20 глют-бриджей на полу → 45 сек отдых. 3 круга. Короткий отдых = метаболический стресс = «круглая» ягодица.',
+              block2:'<b>Блок II:</b> 4 круга.',
+              block3:'<b>Блок III:</b> 3 круга + финальный AMRAP глют-бридж до отказа.' },
+
+            { zone:'zone-cardio', name:'Подъёмы на носки в тренажёре', sets:3, reps:'15–20', rest:'45с', optional:true,
+              tags:['ОПЦИЯ','Икры','Форма'],
+              note:'<b>Если ты хочешь круглую икру</b> — делай. Полная амплитуда: <em>пауза 2 с в растяжке внизу</em>, пауза 1 с наверху. Без этого икры растут плохо.',
+              block2:'<b>Блок II:</b> 4×12–15 тяжелее.',
+              block3:'<b>Блок III:</b> 3×20 + drop-set −30% × max.' }
+        ]
+    }
+};
+
+/* ===== STATE ===== */
+const state = {
+    week: Number(localStorage.getItem('dx_week') || 1),
+    day: localStorage.getItem('dx_day') || 'd1',
+    restSec: Number(localStorage.getItem('dx_restSec') || 90),
+    timer: null,
+    timerStart: 0,
+    timerDuration: 0
+};
+
+function storeKey(w,d,e,s,f){return `dx_w${w}_${d}_e${e}_s${s}_${f}`;}
+function doneKey(w,d,e,s){return `dx_w${w}_${d}_e${e}_s${s}_done`;}
+function getMeso(n){const w = WEEKS[n-1]; return { meso: MESOS[w.meso], week: w };}
+
+function renderWeekGrid(){
+    const grid = document.getElementById('weekGrid');
+    grid.innerHTML = '';
+    WEEKS.forEach((w)=>{
+        const btn = document.createElement('button');
+        btn.className = `week-btn meso-${w.meso+1}${w.type==='deload'?' deload':''}${w.n===state.week?' active':''}`;
+        btn.innerHTML = `${w.n}<span class="micro">${w.type==='deload'?'DL':(w.type==='peak'?'PK':'')}</span>`;
+        btn.addEventListener('click', ()=>{
+            state.week = w.n;
+            localStorage.setItem('dx_week', w.n);
+            renderWeekGrid(); renderMesoBanner(); renderDay();
+        });
+        grid.appendChild(btn);
+    });
+}
+
+function renderMesoBanner(){
+    const { meso, week } = getMeso(state.week);
+    document.getElementById('weekTitle').textContent = week.label;
+    const banner = document.getElementById('mesoBanner');
+    banner.className = 'meso-banner ' + (week.type==='deload' ? 'deload' : meso.id);
+    document.getElementById('mesoTitle').textContent = week.type==='deload' ? `♡ ${week.label}` : meso.name;
+    document.getElementById('mesoDesc').textContent = week.type==='deload'
+        ? 'Разгрузка: −1 сет, веса −30–40%, темп 2-0-1, никаких дроп-сетов. Тренировка ≤35 мин. Ты заслужила это ♡'
+        : meso.desc;
+    const pills = document.getElementById('rpePills');
+    pills.innerHTML = '';
+    const add = (l,v)=>{ const p=document.createElement('span'); p.className='pill'; p.innerHTML=`${l}<b>${v}</b>`; pills.appendChild(p); };
+    if(week.type==='deload'){
+        add('Reps:', '10'); add('RPE:', '5–6'); add('Дроп-сеты:', '—');
+    } else {
+        add('Компаунды:', meso.pills.comp);
+        add('Изоляции:', meso.pills.iso);
+        add('RPE:', meso.pills.rpe);
+    }
+}
+
+function renderDay(){
+    const container = document.getElementById('dayContainer');
+    container.innerHTML = '';
+    const buttons = document.querySelectorAll('.day-nav button');
+    const infoSec = document.getElementById('info');
+    buttons.forEach(b=>b.classList.toggle('active', b.getAttribute('data-day')===state.day));
+    if(state.day==='info'){
+        infoSec.classList.add('active');
+        updateAllDots();
+        return;
+    }
+    infoSec.classList.remove('active');
+    const data = PROGRAM[state.day];
+    const sec = document.createElement('div'); sec.className = 'section active';
+
+    let totalSets=0, doneSets=0;
+    data.exercises.forEach((e,ei)=>{
+        if(e.optional) return;
+        for(let si=0;si<e.sets;si++){
+            totalSets++;
+            if(localStorage.getItem(doneKey(state.week,state.day,ei,si))==='1') doneSets++;
+        }
+    });
+    const pct = totalSets ? Math.round(doneSets/totalSets*100) : 0;
+
+    sec.insertAdjacentHTML('beforeend', `
+        <div class="day-title"><h2>${data.title}</h2><span class="meta">${data.meta}</span></div>
+        <div class="progress-row">
+            <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+            <div class="progress-txt">${doneSets}/${totalSets}</div>
+        </div>
+        ${pct===100?'<div class="day-done-strip show">♡ Тренировка завершена · умница ♡</div>':''}
+        ${data.intro?`<div class="day-intro">${data.intro}</div>`:''}
+        <div class="warmup"><h3>♡ Разминка · 5–7 мин</h3><ul>${data.warmup.map(w=>`<li>${w}</li>`).join('')}</ul></div>
+    `);
+
+    data.exercises.forEach((ex, ei)=>{
+        const card = document.createElement('div');
+        card.className = `exercise ${ex.zone}${ex.optional?' optional':''}`;
+        const allDone = Array.from({length:ex.sets},(_,si)=>localStorage.getItem(doneKey(state.week,state.day,ei,si))==='1').every(Boolean);
+        if(allDone && !ex.optional) card.classList.add('done');
+
+        const tagsHTML = ex.tags.map(t=>{
+            if(t.startsWith('RPE')) return `<span class="tag tag-rpe">${t}</span>`;
+            if(t==='KEY'||t==='AESTHETIC'||t==='BURN'||t==='FINISHER') return `<span class="tag tag-key">${t}</span>`;
+            if(t==='ОПЦИЯ') return `<span class="tag tag-opt">${t}</span>`;
+            if(t.includes('Ягодиц')||t.includes('Квадр')||t.includes('бедра')||t.includes('Плеч')||t.includes('Грудь')||t.includes('Спина')) return `<span class="tag tag-focus">${t}</span>`;
+            return `<span class="tag tag-zone">${t}</span>`;
+        }).join('');
+
+        card.innerHTML = `
+            <div class="exercise-header">
+                <div class="ex-num">${ei+1}</div>
+                <div class="ex-name">${ex.name}</div>
+                <div class="ex-params">
+                    <div class="sets">${ex.sets}×${ex.reps}</div>
+                    <div class="rest">отд. ${ex.rest}</div>
+                </div>
+                <div class="ex-chev">▼</div>
+            </div>
+            <div class="ex-body"><div class="ex-body-inner">
+                <div class="tag-row">${tagsHTML}</div>
+                <div class="ex-note">${ex.note}</div>
+                ${ex.block2?`<div class="ex-block2">${ex.block2}</div>`:''}
+                ${ex.block3?`<div class="ex-block3">${ex.block3}</div>`:''}
+                <div class="sets-table">
+                    <div class="sets-head"><div>Сет</div><div>Вес (кг)</div><div>Повт.</div><div>♡</div></div>
+                    ${Array.from({length:ex.sets},(_,si)=>{
+                        const wVal = localStorage.getItem(storeKey(state.week,state.day,ei,si,'w'))||'';
+                        const rVal = localStorage.getItem(storeKey(state.week,state.day,ei,si,'r'))||'';
+                        const done = localStorage.getItem(doneKey(state.week,state.day,ei,si))==='1';
+                        return `<div class="set-row${done?' done':''}" data-ex="${ei}" data-set="${si}">
+                            <div class="n">#${si+1}</div>
+                            <input type="text" inputmode="decimal" placeholder="—" value="${wVal}" data-field="w" />
+                            <input type="text" inputmode="decimal" placeholder="—" value="${rVal}" data-field="r" />
+                            <div class="set-check${done?' done':''}" data-check>${done?'♥':''}</div>
+                        </div>`;
+                    }).join('')}
+                </div>
+            </div></div>
+        `;
+        sec.appendChild(card);
+
+        card.querySelector('.exercise-header').addEventListener('click', ()=>card.classList.toggle('open'));
+        card.querySelectorAll('input[type="text"]').forEach(inp=>{
+            inp.addEventListener('input', ()=>{
+                const row = inp.closest('.set-row');
+                const si = Number(row.getAttribute('data-set'));
+                const field = inp.getAttribute('data-field');
+                localStorage.setItem(storeKey(state.week,state.day,ei,si,field), inp.value);
+            });
+            inp.addEventListener('focus', ()=>inp.select());
+        });
+        card.querySelectorAll('[data-check]').forEach(btn=>{
+            btn.addEventListener('click', ()=>{
+                const row = btn.closest('.set-row');
+                const si = Number(row.getAttribute('data-set'));
+                const k = doneKey(state.week,state.day,ei,si);
+                const now = localStorage.getItem(k)==='1';
+                if(now){ localStorage.removeItem(k); }
+                else {
+                    localStorage.setItem(k,'1');
+                    startTimer(state.restSec);
+                    if(navigator.vibrate) navigator.vibrate(30);
+                }
+                renderDay(); updateAllDots();
+            });
+        });
+    });
+
+    container.appendChild(sec);
+    updateAllDots();
+}
+
+function updateAllDots(){
+    ['d1','d2','d3'].forEach(d=>{
+        const dot = document.querySelector(`[data-dot="${d}"]`);
+        if(!dot) return;
+        const exs = PROGRAM[d].exercises.filter(e=>!e.optional);
+        const total = exs.reduce((s,e)=>s+e.sets,0);
+        let done=0;
+        PROGRAM[d].exercises.forEach((e,idx)=>{
+            if(e.optional) return;
+            for(let si=0;si<e.sets;si++){
+                if(localStorage.getItem(doneKey(state.week,d,idx,si))==='1') done++;
+            }
+        });
+        dot.classList.toggle('done', done===total && total>0);
+    });
+}
+
+/* --- Timer --- */
+function startTimer(sec){
+    state.restSec = sec;
+    localStorage.setItem('dx_restSec', sec);
+    state.timerStart = Date.now();
+    state.timerDuration = sec*1000;
+    document.getElementById('timerOverlay').classList.add('show');
+    document.querySelectorAll('.timer-pill').forEach(p=>{
+        p.classList.toggle('active', Number(p.getAttribute('data-sec'))===sec);
+    });
+    document.getElementById('timerTotal').textContent = 'из ' + fmt(sec);
+    tickTimer();
+    if(state.timer) clearInterval(state.timer);
+    state.timer = setInterval(tickTimer, 250);
+}
+function fmt(s){ const m=Math.floor(s/60); const r=s%60; return m+':'+(r<10?'0':'')+r; }
+function tickTimer(){
+    const elapsed = Date.now() - state.timerStart;
+    const left = Math.max(0, state.timerDuration - elapsed);
+    const secLeft = Math.ceil(left/1000);
+    document.getElementById('timerNum').textContent = fmt(secLeft);
+    document.getElementById('timerFill').style.width = Math.max(0,(left/state.timerDuration)*100) + '%';
+    if(left<=0){
+        clearInterval(state.timer); state.timer=null;
+        if(navigator.vibrate) navigator.vibrate([100,50,100,50,200]);
+        try{
+            const ctx = new (window.AudioContext||window.webkitAudioContext)();
+            const o = ctx.createOscillator(); const g = ctx.createGain();
+            o.connect(g); g.connect(ctx.destination);
+            o.frequency.value = 1046; g.gain.value = 0.13;
+            o.start();
+            setTimeout(()=>{o.frequency.value=1318;},150);
+            setTimeout(()=>{o.stop();ctx.close();},400);
+        }catch(e){}
+    }
+}
+function closeTimer(){ if(state.timer) clearInterval(state.timer); state.timer=null; document.getElementById('timerOverlay').classList.remove('show'); }
+
+/* --- events --- */
+document.querySelectorAll('.day-nav button').forEach(b=>{
+    b.addEventListener('click', ()=>{ state.day = b.getAttribute('data-day'); localStorage.setItem('dx_day', state.day); renderDay(); });
+});
+document.querySelectorAll('.timer-pill').forEach(p=>{
+    p.addEventListener('click', ()=>startTimer(Number(p.getAttribute('data-sec'))));
+});
+document.getElementById('timerClose').addEventListener('click', closeTimer);
+document.getElementById('timerOverlay').addEventListener('click', (e)=>{ if(e.target.id==='timerOverlay') closeTimer(); });
+document.getElementById('resetBtn').addEventListener('click', ()=>{
+    if(!confirm('Удалить все введённые веса, повторы и отметки?')) return;
+    const keep = ['dx_week','dx_day','dx_restSec'];
+    const toDel = [];
+    for(let i=0;i<localStorage.length;i++){
+        const k = localStorage.key(i);
+        if(k && k.startsWith('dx_') && !keep.includes(k)) toDel.push(k);
+    }
+    toDel.forEach(k=>localStorage.removeItem(k));
+    renderDay(); updateAllDots();
+    alert('Готово ♡');
+});
+
+/* init */
+renderWeekGrid();
+renderMesoBanner();
+renderDay();
+updateAllDots();
+</script>
+</body>
+</html>
